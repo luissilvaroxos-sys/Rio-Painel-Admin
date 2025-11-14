@@ -1,0 +1,27 @@
+git init
+git add .
+git commit -m "Inicial commit - Rio City RP logs"
+
+
+git remote add origin https://github.com/staffgeralsilva/seu-repo.git
+git branch -M main
+git push -u origin main
+
+"scripts": {
+  "dev": "vite",
+  "build": "vite build",
+  "preview": "vite preview"
+}
+npm install
+npm run build
+
+/*    /index.html   200
+
+// package.json (exemplo CRA)
+"scripts": {
+  "build": "react-scripts build && echo '/* /index.html 200' > build/_redirects"
+}
+
+git add .
+git commit -m "Add Netlify _redirects and build config"
+git push
