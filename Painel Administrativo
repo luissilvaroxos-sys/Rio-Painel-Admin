@@ -1,27 +1,86 @@
-git init
-git add .
-git commit -m "Inicial commit - Rio City RP logs"
+import { useState } from "react"; import { Card } from "@/components/ui/card"; import { Button } from "@/components/ui/button";
 
+export default function PainelAdministrativo() { const [loggedIn, setLoggedIn] = useState(false); const [adminName, setAdminName] = useState("");
 
-git remote add origin https://github.com/staffgeralsilva/seu-repo.git
-git branch -M main
-git push -u origin main
+const [playerName, setPlayerName] = useState(""); const [staffName, setStaffName] = useState(""); const [punicao, setPunicao] = useState("prisao");
 
-"scripts": {
-  "dev": "vite",
-  "build": "vite build",
-  "preview": "vite preview"
-}
-npm install
-npm run build
+const [admins, setAdmins] = useState([]); const [novoAdmin, setNovoAdmin] = useState("");
 
-/*    /index.html   200
+const realizarLogin = () => { if (adminName.trim() !== "") setLoggedIn(true); };
 
-// package.json (exemplo CRA)
-"scripts": {
-  "build": "react-scripts build && echo '/* /index.html 200' > build/_redirects"
-}
+const adicionarAdmin = () => { if (novoAdmin.trim() !== "") { setAdmins([...admins, novoAdmin]); setNovoAdmin(""); } };
 
-git add .
-git commit -m "Add Netlify _redirects and build config"
-git push
+const registrarPunicao = () => { alert(Punição registrada:\nJogador: ${playerName}\nStaff: ${staffName}\nTipo: ${punicao}); };
+
+return ( <div className="min-h-screen bg-neutral-900 text-white p-6"> <header className="text-center mb-10"> <h1 className="text-4xl font-bold">Painel Administrativo Rio City</h1> <p className="opacity-70">Gerenciamento profissional de punições</p> </header>
+
+{!loggedIn ? (
+    <Card className="max-w-md mx-auto p-6 bg-neutral-800">
+      <h2 className="text-xl font-semibold mb-4">Login do Administrador</h2>
+      <input
+        className="w-full p-2 mb-4 bg-neutral-700 rounded"
+        placeholder="Nome do Administrador"
+        value={adminName}
+        onChange={(e) => setAdminName(e.target.value)}
+      />
+      <Button className="w-full" onClick={realizarLogin}>Entrar</Button>
+    </Card>
+  ) : (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      {/* Registro de punições */}
+      <Card className="p-6 bg-neutral-800">
+        <h2 className="text-2xl font-semibold mb-4">Registrar Punição</h2>
+
+        <input
+          className="w-full p-2 mb-3 bg-neutral-700 rounded"
+          placeholder="Nome do Jogador"
+          value={playerName}
+          onChange={(e) => setPlayerName(e.target.value)}
+        />
+
+        <input
+          className="w-full p-2 mb-3 bg-neutral-700 rounded"
+          placeholder="Nome do Administrador (Staff)"
+          value={staffName}
+          onChange={(e) => setStaffName(e.target.value)}
+        />
+
+        <select
+          className="w-full p-2 mb-4 bg-neutral-700 rounded"
+          value={punicao}
+          onChange={(e) => setPunicao(e.target.value)}
+        >
+          <option value="prisao">Prisão</option>
+          <option value="mute">Mute</option>
+          <option value="banimento">Banimento</option>
+        </select>
+
+        <Button className="w-full" onClick={registrarPunicao}>Registrar</Button>
+      </Card>
+
+      {/* Criar administradores */}
+      <Card className="p-6 bg-neutral-800">
+        <h2 className="text-2xl font-semibold mb-4">Criar Administrador</h2>
+
+        <input
+          className="w-full p-2 mb-3 bg-neutral-700 rounded"
+          placeholder="Nome do novo administrador"
+          value={novoAdmin}
+          onChange={(e) => setNovoAdmin(e.target.value)}
+        />
+
+        <Button className="w-full mb-4" onClick={adicionarAdmin}>Adicionar</Button>
+
+        <h3 className="text-xl font-semibold mb-2">Administradores Cadastrados</h3>
+        <ul className="space-y-1">
+          {admins.map((adm, index) => (
+            <li key={index} className="p-2 bg-neutral-700 rounded">{adm}</li>
+          ))}
+        </ul>
+      </Card>
+    </div>
+  )}
+</div>
+
+); }
